@@ -1,10 +1,25 @@
+.wrapper {
+    background-image: url("https://www.cyberpunk.net/build/images/home12/cover-1920-bd460362.jpg");
+    /* background-image: url('https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRgYD050Wf8d76jMNiqGAlNBY31Z3fnmQBP1Q&s'); */
+    background-size: cover;
+    background-repeat: no-repeat;
+    width: 100%;
+    height: 100vh;
+
+}
+
+
 /* HEADER */
 
+
 .header {
+    background: rgba(10, 10, 15, 0.9);
+    box-shadow: 0 0 15px rgba(0, 255, 255, 0.6);
+    border-bottom: 1px solid rgba(0, 255, 255, 0.4);
     height: 80px;
-    background: #2c2d2f;
+    /* background: #2c2d2f; */
     display: flex;
-    align-items: center;
+    align-items: center;    
     width: 100%;
     position: fixed;
     top: 0;
@@ -32,6 +47,7 @@
     color: white;
     border-radius: 5px;
     cursor: pointer;
+    margin-top: auto;
 }
 
 /* HEADER MENU */
@@ -43,19 +59,72 @@
 }
 
 .menu_link a {
-    color: var(--orange);
+    /* color: var(--orange); */
+    color: #0ff;
     text-transform: uppercase;
+    text-shadow: 0 0 10px #0ff, 0 0 20px #0ff;
 }
 
 .menu_link a:hover {
     text-decoration: underline;
+    color: #ff00ff;
+  text-shadow: 0 0 5px #ff00ff, 0 0 20px #ff00ff, 0 0 30px #ff00ff;
 }
+
+
+
+#js-color {
+    color: #0ff;
+    text-shadow: 
+      0 0 5px #0ff,
+      0 0 10px #0ff,
+      0 0 20px #0ff,
+      0 0 40px #0ff;
+    animation: flicker 2s infinite alternate;
+  }
+
+
+  @keyframes flicker {
+    0% { opacity: 1; text-shadow: 0 0 10px #0ff, 0 0 20px #0ff; }
+    50% { opacity: 0.8; text-shadow: 0 0 5px #0ff, 0 0 15px #ff00ff; }
+    100% { opacity: 1; text-shadow: 0 0 15px #ff00ff, 0 0 30px #0ff; }
+  }
+  
+
+  .logotype h2 {
+    font-size: 28px;
+    color: #ff00ff;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    text-shadow: 
+      0 0 5px #ff00ff,
+      0 0 10px #ff00ff,
+      0 0 20px #ff00ff,
+      0 0 40px #0ff;
+    animation: neonPulse 3s infinite alternate;
+  }
+  
+  /* Анимация пульсации */
+  @keyframes neonPulse {
+    0% {
+      text-shadow: 0 0 5px #ff00ff, 0 0 10px #ff00ff;
+      color: #ff00ff;
+    }
+    50% {
+      text-shadow: 0 0 20px #0ff, 0 0 40px #0ff;
+      color: #0ff;
+    }
+    100% {
+      text-shadow: 0 0 10px #ff00ff, 0 0 30px #ff00ff;
+      color: #ff00ff;
+    }
+  }
 
 /* MAIN BLOCK */
 
 .main_block {
     padding: 100px 0;
-    background: black;
+    /* background: black; */
 }
 
 /* BUTTONS COLOR PICKER */
@@ -74,8 +143,9 @@
 /* FOOTER */
 
 .footer {
-    background: #2c2d2f;
+    /* background: #2c2d2f; */
     width: 100%;
+  
 }
 
 .inner_footer {
@@ -94,74 +164,6 @@
 
 /* SLIDER BLOCK */
 
-.slider_block {
-    padding: 100px 0;
-    background: black;
-}
-
-.slider {
-    position: relative;
-    width: 100%;
-    height: 300px;
-    overflow: hidden;
-    border: 3px solid var(--orange);
-    border-radius: 20px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    padding: 0 30px;
-}
-
-.slide {
-    position: absolute;
-    top: 60px;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    display: none;
-    transition: opacity 0.5s ease-in-out;
-}
-
-.slide_card {
-    color: white;
-    margin: 0 auto;
-    width: 500px;
-    text-align: center;
-}
-
-.slide_card h3 {
-    color: white;
-    text-transform: uppercase;
-    font-size: 22px;
-}
-
-.slide_card p {
-    font-size: 16px;
-    text-align: justify;
-    margin: 10px 0;
-}
-
-.slide_card a {
-    color: var(--orange);
-    text-decoration: underline;
-}
-
-.slide.active_slide {
-    display: block;
-}
-
-/* VIDEO BLOCK */
-
-.block_video {
-    background: black;
-    padding: 100px 0;
-}
-
-.inner_block_video {
-    display: flex;
-    justify-content: center;
-    margin-top: 50px;
-}
 
 /* MODAL */
 
@@ -219,210 +221,13 @@
     color: white;
 }
 
-.modal_input, .btn_min {
+.modal_content label, .btn_min {
     width: 100% !important;
     margin-top: 10px;
 }
 
+.modal_content input {
+    width: 100%;
+}
 
 /*-------BOTTLE-------*/
-
-.botlle {
-    background: black;
-    padding: 100px 0;
-}
-
-.bottle_inner {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-
-.bowl {
-    position: relative;
-    width: 300px;
-    height: 300px;
-    background: rgba(255, 255, 255, 0.1);
-    border-radius: 50%;
-    border: 8px solid transparent;
-    animation: animate 5s linear infinite;
-    transform-origin: bottom center;
-    animation-play-state: run;
-}
-
-@keyframes animate {
-    0% {
-        transform: rotate(0deg);
-    }
-    25% {
-        transform: rotate(22deg);
-    }
-    50% {
-        transform: rotate(0deg);
-    }
-    75% {
-        transform: rotate(-22deg);
-    }
-    100% {
-        filter: hue-rotate(360deg);
-    }
-}
-
-.bowl::before {
-    content: "";
-    position: absolute;
-    top: -15px;
-    left: 50%;
-    transform: translateX(-50%);
-    width: 40%;
-    height: 30px;
-    border: 15px solid #444;
-    border-radius: 50%;
-    box-shadow: 0 10px #222;
-
-}
-
-.bowl::after {
-    content: "";
-    position: absolute;
-    top: 35%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    width: 150px;
-    height: 60px;
-    background: rgba(255, 255, 255, 0.05);
-    transform-origin: center;
-    animation: animatebowlshadow 5s linear infinite;
-    border-radius: 50%;
-    animation-play-state: running;
-
-}
-
-
-@keyframes animatebowlshadow {
-    0% {
-        left: 50%;
-        width: 150px;
-        height: 60px;
-    }
-    25% {
-        left: 55%;
-        width: 140px;
-        height: 65px;
-    }
-    50% {
-        left: 50%;
-        width: 150px;
-        height: 60px;
-    }
-    75% {
-        left: 45%;
-        width: 140px;
-        height: 65px;
-    }
-    100% {
-
-
-    }
-}
-
-
-.liquid {
-    position: absolute;
-    top: 50%;
-    left: 5px;
-    right: 5px;
-    bottom: 5px;
-    background: #1ae907;
-    border-bottom-left-radius: 150px;
-    border-bottom-right-radius: 150px;
-    filter: drop-shadow(0 0 80px #1ae907);
-    transform-origin: top center;
-    animation: animateliquid 5s linear infinite;
-    animation-play-state: running;
-}
-
-@keyframes animateliquid {
-    0% {
-        transform: rotate(0deg);
-    }
-    25% {
-        transform: rotate(-22deg);
-    }
-    30% {
-        transform: rotate(-23deg);
-    }
-    50% {
-        transform: rotate(0deg);
-    }
-    75% {
-        transform: rotate(22deg);
-    }
-    80% {
-        transform: rotate(23deg);
-    }
-    100% {
-        transform: rotate(0deg);
-    }
-
-
-}
-
-.liquid::before {
-    content: "";
-    position: absolute;
-    top: -10px;
-    width: 100%;
-    height: 20px;
-    background: #15be05;
-    border-radius: 50%;
-    filter: drop-shadow(0 0 80px #15be05);
-}
-
-.shadow {
-    position: absolute;
-    top: calc(50% + 150px);
-    left: 50%;
-    transform: translate(-50%, -50%);
-    width: 260px;
-    height: 40px;
-    background: rgba(0, 0, 0, 0.5);
-    border-radius: 50%;
-    animation: animateshadow 5s linear infinite;
-    animation-play-state: running;
-
-}
-
-@keyframes animateshadow {
-    0% {
-        left: 50%;
-        width: 260px;
-        height: 40px;
-        top: calc(50% + 150px);
-
-    }
-
-    25% {
-        left: 55%;
-        width: 265px;
-        height: 30px;
-        top: calc(50% + 130px);
-
-    }
-    50% {
-        left: 50%;
-        width: 260px;
-        height: 40px;
-        top: calc(50% + 150px);
-
-    }
-    75% {
-        left: 45%;
-        width: 265px;
-        height: 30px;
-        top: calc(50% + 130px);
-
-    }
-    100% {
-    }
-}
